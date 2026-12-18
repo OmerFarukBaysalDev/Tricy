@@ -1,0 +1,56 @@
+# Secrets / Local Runtime Config (copy appsettings.example.json -> appsettings.json)
+TricyBackend/appsettings.json
+TricyBackend/appsettings.Development.json
+TricyBackend/appsettings.Local.json
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.env
+.env.*
+
+# .NET / Visual Studio
+.vs/
+**/bin/
+**/obj/
+**/TestResults/
+*.nupkg
+*.snupkg
+
+# Flutter / Dart / Mobile Build Artifacts
+TricyMobil/.dart_tool/
+TricyMobil/.flutter-plugins
+TricyMobil/.flutter-plugins-dependencies
+TricyMobil/.packages
+TricyMobil/build/
+TricyMobil/.pub-cache/
+TricyMobil/.pub/
+TricyMobil/android/.gradle/
+TricyMobil/android/captures/
+TricyMobil/android/gradlew.bat.bak
+TricyMobil/android/local.properties
+TricyMobil/android/key.properties
+TricyMobil/android/app/debug/
+TricyMobil/android/app/profile/
+TricyMobil/android/app/release/
+TricyMobil/ios/Pods/
+TricyMobil/ios/.symlinks/
+TricyMobil/ios/Flutter/App.framework
+TricyMobil/ios/Flutter/Flutter.framework
+TricyMobil/ios/Flutter/Generated.xcconfig
+TricyMobil/ios/Flutter/ephemeral/
+TricyMobil/linux/flutter/ephemeral/
+TricyMobil/macos/Flutter/ephemeral/
+TricyMobil/windows/flutter/ephemeral/
+*.jks
+*.keystore
+*.apk
+*.aab
+*.ipa
+
+# OS / Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp

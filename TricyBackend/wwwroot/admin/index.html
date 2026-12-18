@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tricy Yönetim Konsolu</title>
+  <link rel="icon" type="image/svg+xml" href="/admin/logo.svg" />
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Auth View -->
+  <section id="loginView" class="auth-shell">
+    <div class="auth-backdrop"></div>
+    <div class="auth-card">
+      <div class="auth-logo-wrap">
+        <img src="/admin/logo.svg" alt="Tricy" class="auth-logo" />
+      </div>
+      <div class="auth-brand">TRICY</div>
+      <h1 class="auth-title">Yönetim Konsolu</h1>
+      <p class="auth-sub">Güvenli oturum ile kullanıcı, AI koç ve sistem kontrolü</p>
+
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <div class="field">
+          <label for="loginUsername">Yönetici Kullanıcı Adı</label>
+          <input id="loginUsername" name="username" type="text" autocomplete="username" placeholder="admin" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Şifre</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="••••••••••••" required />
+        </div>
+        <div id="loginError" class="form-error" role="alert"></div>
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary btn-full">Güvenli Giriş Yap</button>
+      </form>
+
+      <div class="auth-foot">
+        <span class="dot-live"></span>
+        <span>PBKDF2-SHA256 · HttpOnly Oturum · Denetim Kaydı Aktif</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Admin Workspace -->
+  <div id="panelView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <img src="/admin/logo.svg" alt="Tricy" />
+        </div>
+        <div class="brand-meta">
+          <span class="brand-name">TRICY</span>
+          <span class="brand-env">Yönetim Konsolu</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="sidebarNav" aria-label="Ana menü">
+        <div class="nav-group-label">ANALİTİK</div>
+        <button type="button" class="nav-item active" data-page="dashboard">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>Genel Bakış</span>
+        </button>
+
+        <div class="nav-group-label">OPERASYON</div>
+        <button type="button" class="nav-item" data-page="users">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Kullanıcılar</span>
+        </button>
+        <button type="button" class="nav-item" data-page="tasks">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Görevler</span>
+        </button>
+        <button type="button" class="nav-item" data-page="proposals">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z"/></svg>
+          <span>AI Programları</span>
+        </button>
+        <button type="button" class="nav-item" data-page="notifications">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Bildirim Merkezi</span>
+        </button>
+
+        <div class="nav-group-label">SİSTEM & GÜVENLİK</div>
+        <button type="button" class="nav-item" data-page="ai">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>AI Yapılandırması</span>
+        </button>
+        <button type="button" class="nav-item" data-page="admins" id="navAdmins">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Yöneticiler & Roller</span>
+        </button>
+        <button type="button" class="nav-item" data-page="audits">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Denetim Kayıtları</span>
+        </button>
+        <button type="button" class="nav-item" data-page="system">
+          <svg class="ic" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Sistem & Hesabım</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-pill">
+          <div class="admin-avatar" id="adminAvatar">A</div>
+          <div class="admin-info">
+            <div class="admin-name" id="adminName">Yönetici</div>
+            <div class="admin-role" id="adminRole">SuperAdmin</div>
+          </div>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-full btn-sm">Oturumu Kapat</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <img src="/admin/logo.svg" alt="Tricy" />
+          <span>TRICY</span>
+        </div>
+        <button type="button" id="mobileMenuBtn" class="btn btn-ghost btn-sm">Menü</button>
+      </header>
+      <main id="content" class="content"></main>
+    </div>
+  </div>
+
+  <!-- Slide-over Drawer (User Inspector) -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h3 id="drawerTitle">Kullanıcı Detayı</h3>
+          <p id="drawerSub" class="muted-sm"></p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-drawer>Kapat</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Generic Modal Container -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">İşlem</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal>Kapat</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/admin/app.js" defer></script>
+</body>
+</html>

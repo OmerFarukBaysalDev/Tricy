@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" fill="none">
+  <defs>
+    <linearGradient id="tricyMtnGrad" x1="54%" y1="0%" x2="40%" y2="100%">
+      <stop offset="0%" stop-color="#2CD660"/>
+      <stop offset="52%" stop-color="#19A03C"/>
+      <stop offset="100%" stop-color="#0D6824"/>
+    </linearGradient>
+    <linearGradient id="tricyBevel" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="climberGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="mtnClip">
+      <path d="M 27,405 L 256,220 L 296,247 L 338,277 L 327,254 L 345,236 L 299,244 L 395,173 L 430,130 L 472,96 L 532,26 L 812,368 L 583,204 L 465,290 L 557,198 L 585,135 L 532,82 L 440,165 L 486,165 L 360,319 L 272,317 L 170,378 L 255,298 L 307,292 L 255,258 Z"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="355" cy="130" rx="82" ry="82" fill="url(#climberGlow)"/>
+  <path d="M 27,405 L 256,220 L 296,247 L 338,277 L 327,254 L 345,236 L 299,244 L 395,173 L 430,130 L 472,96 L 532,26 L 812,368 L 583,204 L 465,290 L 557,198 L 585,135 L 532,82 L 440,165 L 486,165 L 360,319 L 272,317 L 170,378 L 255,298 L 307,292 L 255,258 Z" fill="url(#tricyMtnGrad)"/>
+  <path d="M 532,26 L 472,96 L 430,130 L 395,173 L 299,244 L 364,210 L 446,142 L 532,56 L 615,156 Z" fill="url(#tricyBevel)" clip-path="url(#mtnClip)"/>
+  <path d="M 361,72 C 365,67 375,67 379,72 L 387,76 L 381,79 C 383,83 383,89 379,94 L 372,96 L 372,100 C 380,104 388,111 397,115 L 419,122 C 424,122 431,124 433,127 L 427,130 L 424,135 L 418,129 L 401,126 L 383,121 L 370,114 L 365,127 L 363,133 L 384,132 C 390,132 392,137 390,144 L 385,174 L 394,173 L 381,185 L 369,193 L 369,181 L 373,164 L 374,148 L 356,155 L 343,158 L 329,192 L 315,225 L 317,231 L 299,243 L 294,239 L 298,228 L 304,221 L 311,196 L 318,176 L 321,156 L 322,141 L 321,134 L 316,134 L 314,144 L 310,143 L 312,133 C 307,130 307,122 308,118 L 305,114 C 307,104 313,95 320,89 C 322,82 330,78 340,79 C 346,80 350,84 352,88 L 359,88 L 359,79 C 358,76 359,74 361,72 Z" fill="#FFFFFF"/>
+</svg>
